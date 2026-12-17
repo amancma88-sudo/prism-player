@@ -45,3 +45,9 @@ jobs:
         with:
           name: PrismPlayer-apk
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Add app logo
+        run: |
+          mkdir app/assets
+          cp logo.png app/assets/logo.png
+          cd app
+          npx --yes @capacitor/assets@3 generate --android
